@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "models": [{
+    "model": "/models/Qwen4-35B-A3B-Uncensored.basalt",
+    "gpu": "0",
+    "kv": "int8",
+    "max-context": 131072,
+    "max-running": 1,
+    "expert-profile": "data/profiles/qwen4exp-40x256.prof",
+    "expert-profile-save": "/data/profiles/uncensored-5070.prof"
+  }],
+  "engine": {
+    "resident-experts": true,
+    "ple-io": "direct"
+  },
+  "server": { "port": 8080 }
+}

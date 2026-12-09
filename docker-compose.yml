@@ -1,0 +1,33 @@
+# Basalt server on the RTX 5070 (12 GB, Blackwell sm_120).
+#
+# Needs Docker Desktop with the WSL2 backend and the NVIDIA Container Toolkit
+# inside WSL2 for GPU passthrough, and an R580+ driver on Windows.
+# Build once:  docker compose build
+# Run:         docker compose up -d
+# Logs:        docker compose logs -f
+services:
+  basalt:
+    build:
+      context: ./basalt
+      args:
+        BASALT_MODELS: qwen4exp   # only the model this PC serves; "all" builds every model
+        CUDA_TAG: 13.3.1          # matches this PC's driver (CUDA 13.3), the image default is 13.4.3
+    image: basalt:local
+    container_name: basalt
+    command: ["--cors-origin", "http://127.0.0.1:8081", "--allowed-host", "192.168.56.1"]   # chat UI + the Kali VM
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./docker/data:/data        # basalt_config.json + engine logs / conversation cache
+      - ./packs:/models:ro         # the .basalt packs
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

@@ -1,0 +1,9 @@
+# never commit weights, packs, checkpoints or engine builds
+*.basalt
+*.safetensors
+*.gguf
+packs/
+basalt/
+engine/
+Qwen4-*/
+__pycache__/
