@@ -25,9 +25,8 @@ it serving on port 8080 with a chat web UI on port 8081.
 | From the Kali VM | `http://192.168.56.1:8080/v1` (VirtualBox host-only adapter) |
 | Chat web UI | `webui/` served on `http://127.0.0.1:8081` by `python -m http.server 8081 --directory webui` |
 
-Reference hardware: RTX 5070 12 GB 250 W, driver 610.88 (CUDA 13.3), Intel
-i7-14700K (20 cores / 28 threads), 63.7 GB RAM, Windows, Docker Desktop 29.9.2
-with Compose v5.6.1 on WSL2 (container memory capped at 31.2 GiB).
+Reference hardware: RTX 5070 12 GB, 64 GB RAM, Windows with Docker Desktop
+(WSL2 backend, container memory capped at ~31 GiB by default).
 
 ## Prerequisites
 
@@ -162,7 +161,7 @@ Overall decode 317.8 tok/s. At 128K context: prefill 11,846 tok/s, decode 59.7 t
 At 224K: prefill ~11.9K tok/s, decode 41.4 (int8 KV) / 44.3 (nvfp4 KV).
 
 Resource use while serving: ~10.9 GiB VRAM of 12, ~25 GiB container RAM,
-~6 CPU cores while decoding (13-worker pool max), GPU 98%.
+~6 CPU cores while decoding, GPU 98%.
 
 ## Known pitfalls
 

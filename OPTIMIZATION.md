@@ -8,8 +8,7 @@ run here, the knobs that matter, and the recommended configuration.
 | Part | Value | Why it matters |
 | --- | --- | --- |
 | GPU | NVIDIA RTX 5070, Blackwell (sm_120), **12 GB VRAM**, 250 W | KV cache, expert cache and graphs all compete for 12 GB |
-| CPU | Intel i7-14700K, 20 cores / 28 threads | the expert pool computes non-resident experts on the CPU |
-| RAM | 63.7 GB | holds the experts the GPU cannot, plus the n-gram table if `--ple-io ram` |
+| RAM | 64 GB | holds the experts the GPU cannot, plus the n-gram table if `--ple-io ram` |
 | OS | Windows (x64) | supported platform |
 | Disk | 840 GB free on C: | enough for the 114 GB checkpoint and its converted pack |
 
@@ -207,11 +206,12 @@ Resource use while serving (container, 128K config, measured with `nvidia-smi`,
 | --- | --- |
 | VRAM | ~10.9 GiB of 12 (11,179 MiB): 9.1 GiB weights, ~1.5 GiB KV ceiling, the rest expert cache |
 | RAM | ~25 GiB for the container: expert tier ~17.1 GB plus pinned host buffers; add ~10.7 GiB with `--ple-io ram` |
-| CPU | ~6 cores while decoding; the expert pool caps at 13 workers on this CPU, ~1 core idle |
+| CPU | ~6 cores while decoding, ~1 core idle |
 | GPU load | 98% while generating |
 
-Docker Desktop caps the container at 31.2 GiB here (its WSL memory limit), even
-though the host has 63.7 GB - fine for `--ple-io direct`, tight for `--ple-io ram`.
+Docker Desktop caps the container at about 31 GiB by default (WSL memory
+limit) even when the machine has 64 GB - fine for `--ple-io direct`, tight for
+`--ple-io ram`.
 
 Then, per request:
 
