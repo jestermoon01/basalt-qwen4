@@ -8,7 +8,7 @@ run here, the knobs that matter, and the recommended configuration.
 | Part | Value | Why it matters |
 | --- | --- | --- |
 | GPU | NVIDIA RTX 5070, Blackwell (sm_120), **12 GB VRAM**, 250 W | KV cache, expert cache and graphs all compete for 12 GB |
-| RAM | 64 GB | holds the experts the GPU cannot, plus the n-gram table if `--ple-io ram` |
+| RAM | 64 GB | the model keeps ~25 GiB resident (expert tier + buffers); 32 GB is the floor, `--ple-io ram` adds ~10.7 GiB |
 | OS | Windows (x64) | supported platform |
 | Disk | 840 GB free on C: | enough for the 114 GB checkpoint and its converted pack |
 
