@@ -142,7 +142,8 @@ at 1: more slots reserve more buffers and shrink the expert cache.
     "model": "Qwen4-35B-A3B-Uncensored-NVFP4.basalt",
     "gpu": "0",
     "kv": "int8",
-    "max-context": 225280,
+    "temperature": 0.4,
+    "max-context": 131072,
     "max-running": 1,
     "expert-profile": "data/profiles/qwen4exp-40x256.prof",
     "expert-profile-save": "profiles/uncensored-5070.prof"
@@ -271,7 +272,7 @@ docker compose up -d
 - `BASALT_MODELS: qwen4exp` builds only the model this PC serves, not all of them.
 - `./packs` is mounted read-only as `/models`, `./docker/data` as `/data`
   (config, engine log, conversation cache).
-- The config runs 220K context (`max-context` 225280), int8 KV, one slot, the
+- The config runs 128K context (`max-context` 131072), int8 KV, one slot, the
   shipped expert profile, and saves what the adaptive tier learns to
   `/data/profiles/uncensored-5070.prof`.
 - The compose command adds `--cors-origin http://127.0.0.1:8081` so the chat UI

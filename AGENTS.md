@@ -5,7 +5,7 @@ folder in PowerShell.
 
 ## What this deploys
 
-The uncensored Qwen4-35B-A3B model served by Basalt in Docker, 220K context,
+The uncensored Qwen4-35B-A3B model served by Basalt in Docker, 128K context,
 OpenAI- and Anthropic-compatible API on port 8080, chat web UI on port 8081.
 
 | item | value |
@@ -71,7 +71,7 @@ or change it otherwise).
 curl.exe -s http://127.0.0.1:8080/health
 ```
 
-Expect `"status": "ok"`, `"max_context": 225280`, `"loaded": true`. Then:
+Expect `"status": "ok"`, `"max_context": 131072`, `"loaded": true`. Then:
 
 ```powershell
 '{"model":"Qwen4-35B-A3B-Uncensored","messages":[{"role":"user","content":"Say hi"}],"max_tokens":64}' |
@@ -93,7 +93,7 @@ Open `http://127.0.0.1:8081/`.
 python tools/longctx_test.py 128000
 ```
 
-Builds a ~220K-token document with a code buried at its end, asks for it, and
+Builds a ~128K-token document with a code buried at its end, asks for it, and
 prints prefill/decode speed.
 
 ## Results to expect
@@ -107,8 +107,8 @@ Community preset, cold runs (`basalt-bench --community`), int8 KV:
 | structured | 447 | 93.8 | 6.76 |
 | prose | 167 | 60.7 | 1.61 |
 
-Overall decode ~318 tok/s. At 220K context: prefill ~12K tok/s, decode ~33-44 tok/s
-(~60 tok/s at 128K; 110+ needs a context under ~64K).
+Overall decode ~318 tok/s. At 128K context: prefill ~11.8K tok/s, decode ~60 tok/s
+(~40-55 at 220K; 110+ needs a context under ~64K).
 While serving: ~10.9 GiB VRAM of 12, ~25 GiB RAM, ~6 CPU cores decoding, GPU ~98%.
 
 ## Pitfalls

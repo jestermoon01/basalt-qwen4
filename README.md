@@ -2,7 +2,7 @@
 
 Deployment of the uncensored Qwen4-35B-A3B model on Basalt, for one Windows
 laptop with an RTX 5070 (12 GB) and 64 GB RAM - served in Docker with a
-220K context window.
+128K context window.
 
 - **Agent reproduction guide:** [AGENTS.md](AGENTS.md) - exact steps, hashes,
   commands, pitfalls.

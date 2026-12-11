@@ -15,7 +15,7 @@ None of these are applied; the current setup is documented in AGENTS.md.
    `--route-tail-skip`, `--relaxed-drafting`.
 4. Use the engine's grammar support (JSON schema, tool-call grammar) so outputs
    are structurally valid, and pass tool definitions so the model can act.
-5. Feed knowledge through the 220K window (RAG, documents, long code context)
+5. Feed knowledge through the context window (RAG, documents, long code context)
    instead of relying on memory.
 6. A proper system prompt plus one or two few-shot examples.
 7. Keep KV at `int8` (or `fp16`): `nvfp4` KV is slightly lossy.
