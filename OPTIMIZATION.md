@@ -142,7 +142,10 @@ at 1: more slots reserve more buffers and shrink the expert cache.
     "model": "Qwen4-35B-A3B-Uncensored-NVFP4.basalt",
     "gpu": "0",
     "kv": "int8",
-    "temperature": 0.4,
+    "temperature": 0.2,
+    "top-p": 0.95,
+    "top-k": 20,
+    "min-p": 0.05,
     "max-context": 131072,
     "max-running": 1,
     "expert-profile": "data/profiles/qwen4exp-40x256.prof",
@@ -199,6 +202,15 @@ cells. `nvfp4` KV gives back ~1 GiB and only ~3 tok/s. Getting 80 tok/s at 224K
 would need lossy flags (`--relaxed-drafting`, `--route-prior`) or a shorter
 context; at 128K it is ~60, below 64K above 100. Short samples (21 tokens), so
 the decode figures are indicative.
+
+Knowledge checks at `temperature 0.2, top_p 0.95, top_k 20, min_p 0.05`
+(`tools/intel_test.py`, `tools/cybersec_test.py`):
+
+- Five trap questions (bat-and-ball, machines/widgets, a Python mutable default,
+  a PHP LFI snippet, hex decoding): 5/5 correct, 108-182 tok/s.
+- Eight cybersecurity questions (hash id, SUID vim privesc, overflow
+  mitigations, Kerberos port, CVSS bands, Pass-the-Hash ATT&CK id, JWT
+  `alg:none`, Kerberoasting): 8/8 correct, 131-156 tok/s.
 
 Resource use while serving (container, 128K config, measured with `nvidia-smi`,
 `docker stats` and the engine's start log):
