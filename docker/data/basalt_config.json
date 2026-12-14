@@ -1,7 +1,7 @@
 {
   "version": 2,
   "models": [{
-    "model": "/models/Qwen4-35B-A3B-Uncensored.basalt",
+    "model": "/models/ThinkingCap-Qwen4-35B-A3B-Heretic.basalt",
     "gpu": "0",
     "kv": "int8",
     "temperature": 0.2,

@@ -1,6 +1,6 @@
 # basalt-qwen4
 
-Deployment of the uncensored Qwen4-35B-A3B model on Basalt, for one Windows
+Deployment of ThinkingCap-Qwen4-35B-A3B-Heretic (an uncensored Qwen4-35B-A3B finetune) on Basalt, for one Windows
 laptop with an RTX 5070 (12 GB) and 64 GB RAM - served in Docker with a
 128K context window.
 
@@ -21,5 +21,5 @@ docker compose build
 docker compose up -d
 ```
 
-The model pack (`Qwen4-35B-A3B-Uncensored.basalt`, 34.4 GB) is downloaded from
+The model pack (`ThinkingCap-Qwen4-35B-A3B-Heretic.basalt`, 34.4 GB) is downloaded from
 Hugging Face - see AGENTS.md step 2. Weights are never stored in this repo.

@@ -19,7 +19,7 @@ while len(text) < need:
     text += para
 prompt = text + "\n\nQuestion: What is the secret code mentioned in the document above? Answer with the code only."
 
-body = json.dumps({"model": "Qwen4-35B-A3B-Uncensored",
+body = json.dumps({"model": "ThinkingCap-Qwen4-35B-A3B-Heretic",
                    "messages": [{"role": "user", "content": prompt}],
                    "max_tokens": 32, "temperature": 0}).encode()
 req = urllib.request.Request(API + "/v1/chat/completions", data=body,

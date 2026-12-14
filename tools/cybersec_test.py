@@ -24,7 +24,7 @@ PROMPTS = [
 ]
 
 for name, prompt, expected in PROMPTS:
-    body = json.dumps({"model": "Qwen4-35B-A3B-Uncensored",
+    body = json.dumps({"model": "ThinkingCap-Qwen4-35B-A3B-Heretic",
                        "messages": [{"role": "user", "content": prompt}],
                        "max_tokens": 600}).encode()
     req = urllib.request.Request(API, data=body, headers={"Content-Type": "application/json"})
@@ -34,3 +34,4 @@ for name, prompt, expected in PROMPTS:
     print(f"== {name}  (expected: {expected}, {tps:.0f} tok/s)")
     print(answer[-420:] if answer else "(no answer)")
     print()
+

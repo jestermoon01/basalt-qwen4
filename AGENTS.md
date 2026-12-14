@@ -5,7 +5,7 @@ folder in PowerShell.
 
 ## What this deploys
 
-The uncensored Qwen4-35B-A3B model served by Basalt in Docker, 128K context,
+The ThinkingCap-Heretic Qwen4-35B-A3B model (an uncensored finetune) served by Basalt in Docker, 128K context,
 OpenAI- and Anthropic-compatible API on port 8080, chat web UI on port 8081.
 
 | item | value |
@@ -14,9 +14,9 @@ OpenAI- and Anthropic-compatible API on port 8080, chat web UI on port 8081.
 | RAM | 64 GB machine (the model keeps ~25 GiB resident; 32 GB is the floor) |
 | Disk | ~60 GB free |
 | Engine | Basalt v0.7.2, `https://github.com/jesdga95/basalt` (MIT) |
-| Pack | `johnlockejrr/Qwen4-35B-A3B-Uncensored-Basalt` -> `Qwen4-35B-A3B-Uncensored.basalt` |
-| Pack size / SHA-256 | 34,384,266,160 bytes / `8789e0da3c50dbc8357f583b9d134c96d3409738e3a23aa025b83416446b3c78` |
-| API | `http://127.0.0.1:8080/v1` - OpenAI `/v1/chat/completions`, Anthropic `/v1/messages`, model name `Qwen4-35B-A3B-Uncensored`, no API key |
+| Pack | `johnlockejrr/ThinkingCap-Qwen4-35B-A3B-Heretic-Basalt` -> `ThinkingCap-Qwen4-35B-A3B-Heretic.basalt` |
+| Pack size / SHA-256 | 34,384,266,536 bytes / `7c145f8a7cd4b125f11ac6c208458d12d76e99142051cea7bc1c8cd34acf36cd` |
+| API | `http://127.0.0.1:8080/v1` - OpenAI `/v1/chat/completions`, Anthropic `/v1/messages`, model name `ThinkingCap-Qwen4-35B-A3B-Heretic`, no API key |
 | Chat UI | `webui/` on `http://127.0.0.1:8081` |
 
 ## Steps
@@ -36,11 +36,11 @@ git -C basalt checkout v0.7.2
 
 python -m pip install huggingface_hub
 New-Item -ItemType Directory -Force packs | Out-Null
-python -c "from huggingface_hub import hf_hub_download; hf_hub_download('johnlockejrr/Qwen4-35B-A3B-Uncensored-Basalt', 'Qwen4-35B-A3B-Uncensored.basalt', local_dir='packs')"
-(Get-FileHash packs\Qwen4-35B-A3B-Uncensored.basalt -Algorithm SHA256).Hash.ToLower()
+python -c "from huggingface_hub import hf_hub_download; hf_hub_download('johnlockejrr/ThinkingCap-Qwen4-35B-A3B-Heretic-Basalt', 'ThinkingCap-Qwen4-35B-A3B-Heretic.basalt', local_dir='packs')"
+(Get-FileHash packs\ThinkingCap-Qwen4-35B-A3B-Heretic.basalt -Algorithm SHA256).Hash.ToLower()
 ```
 
-The hash MUST equal `8789e0da3c50dbc8357f583b9d134c96d3409738e3a23aa025b83416446b3c78`.
+The hash MUST equal `7c145f8a7cd4b125f11ac6c208458d12d76e99142051cea7bc1c8cd34acf36cd`.
 Delete and download again if it differs.
 
 ### 3. Build the image
@@ -74,7 +74,7 @@ curl.exe -s http://127.0.0.1:8080/health
 Expect `"status": "ok"`, `"max_context": 131072`, `"loaded": true`. Then:
 
 ```powershell
-'{"model":"Qwen4-35B-A3B-Uncensored","messages":[{"role":"user","content":"Say hi"}],"max_tokens":64}' |
+'{"model":"ThinkingCap-Qwen4-35B-A3B-Heretic","messages":[{"role":"user","content":"Say hi"}],"max_tokens":64}' |
   Set-Content "$env:TEMP\body.json" -Encoding ascii
 curl.exe -s -H "Content-Type: application/json" -d "@$env:TEMP/body.json" http://127.0.0.1:8080/v1/chat/completions
 ```

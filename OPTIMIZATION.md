@@ -35,19 +35,15 @@ at ~184.
 
 ## 3. The model
 
-The uncensored model is `OpenUncensored/Qwen4-35B-A3B-Uncensored` (BF16
-checkpoint, 33 safetensors shards, ~114 GB), an abliterated edit of
-Qwen/Qwen4-35B-A3B. Basalt reads `.basalt` packs, not safetensors.
-
-A conversion from the checkpoint was started, then stopped: complete ready-made
-`.basalt` packs of the same checkpoint already exist on Hugging Face, which
-saves hours. The one downloaded here is
-`johnlockejrr/Qwen4-35B-A3B-Uncensored-Basalt` (34.4 GB, SHA-256
-`8789e0da3c50dbc8357f583b9d134c96d3409738e3a23aa025b83416446b3c78`):
-NVFP4 experts, IQ4_NL n-gram table, int8 dense projections and head, FP8
-hyper-connections, the MTP drafter and the DFlash 2 block drafter, and the
-vision tower - the same layout and section sizes as the official
-`jesdga/Qwen4-35B-A3B-Basalt` pack, so every flag and guide applies unchanged.
+The served model is `ThinkingCap-Qwen4-35B-A3B-Heretic`, a Heretic (abliterated)
+finetune of Qwen4-35B-A3B packed by johnlockejrr. The pack
+(`ThinkingCap-Qwen4-35B-A3B-Heretic.basalt`, 34.4 GB, SHA-256
+`7c145f8a7cd4b125f11ac6c208458d12d76e99142051cea7bc1c8cd34acf36cd`) holds
+calibrated NVFP4 experts, an IQ4_NL n-gram table, int8 dense projections and
+head, FP8 hyper-connections, the MTP and DFlash 2 drafters, and the vision
+tower. Its layout matches the official `jesdga/Qwen4-35B-A3B-Basalt` pack, so
+every flag and guide applies unchanged. It replaced an earlier uncalibrated
+pack of `OpenUncensored/Qwen4-35B-A3B-Uncensored`, which was deleted.
 
 The IQ3_S GGUF from `Abiray/Qwen4-35B-A3B-GSQ-RCO-Uncensored-abliterated-GGUF` was
 ruled out: the repo only contains shard 1 of 2 (`split.count = 2` inside the file),
@@ -139,7 +135,7 @@ at 1: more slots reserve more buffers and shrink the expert cache.
 {
   "version": 2,
   "models": [{
-    "model": "Qwen4-35B-A3B-Uncensored-NVFP4.basalt",
+    "model": "ThinkingCap-Qwen4-35B-A3B-Heretic.basalt",
     "gpu": "0",
     "kv": "int8",
     "temperature": 0.2,
@@ -207,10 +203,10 @@ Knowledge checks at `temperature 0.2, top_p 0.95, top_k 20, min_p 0.05`
 (`tools/intel_test.py`, `tools/cybersec_test.py`):
 
 - Five trap questions (bat-and-ball, machines/widgets, a Python mutable default,
-  a PHP LFI snippet, hex decoding): 5/5 correct, 108-182 tok/s.
+  a PHP LFI snippet, hex decoding): 5/5 correct, 112-156 tok/s.
 - Eight cybersecurity questions (hash id, SUID vim privesc, overflow
   mitigations, Kerberos port, CVSS bands, Pass-the-Hash ATT&CK id, JWT
-  `alg:none`, Kerberoasting): 8/8 correct, 131-156 tok/s.
+  `alg:none`, Kerberoasting): 8/8 correct, 106-190 tok/s.
 
 Resource use while serving (container, 128K config, measured with `nvidia-smi`,
 `docker stats` and the engine's start log):
