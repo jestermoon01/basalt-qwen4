@@ -7,3 +7,10 @@ basalt/
 engine/
 Qwen4-*/
 __pycache__/
+
+# runtime state the container writes into the ./docker/data mount
+docker/data/.cache/
+docker/data/.nv/
+docker/data/basalt_config.totals.json
+docker/data/profiles/*
+!docker/data/profiles/.gitkeep

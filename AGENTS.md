@@ -63,7 +63,9 @@ docker compose logs -f      # wait for "[server] loaded"
 
 The compose command adds `--cors-origin http://127.0.0.1:8081` (chat page) and
 `--allowed-host 192.168.56.1` (a Kali VM on VirtualBox's host-only network; drop
-or change it otherwise).
+or change it otherwise). The learned expert profile is saved to
+`docker/data/profiles/uncensored-5070.prof` on shutdown and reused on the next
+start; the directory is kept in the repo by `profiles/.gitkeep`.
 
 ### 5. Verify
 
